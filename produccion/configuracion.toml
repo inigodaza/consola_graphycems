@@ -1,0 +1,70 @@
+# ESTIMACIONES DE PRODUCCIÓN DE GRAPHYCEMS (valores INVENTADOS para la demo)
+#
+# Este es el ÚNICO archivo que hay que tocar para cambiar los números del
+# cálculo. No hace falta saber Python: basta con cambiar el número y guardar.
+# Cuando haya datos reales de la imprenta, se sustituyen aquí.
+
+[produccion]
+# Cuántos ejemplares (libros, folletos...) se pueden producir en un día.
+capacidad_diaria = 5000
+
+# Días laborables de puesta a punto de las máquinas ANTES de empezar a
+# producir un pedido.
+dias_preparacion = 1
+
+# Colchón de seguridad: días laborables que deben sobrar entre el final de
+# la producción y la fecha de envío, por si algo se retrasa.
+margen_seguridad = 2
+
+[calendario]
+# Días de la semana en los que se trabaja.
+# 0 = lunes, 1 = martes, 2 = miércoles, 3 = jueves, 4 = viernes,
+# 5 = sábado, 6 = domingo.
+dias_laborables = [0, 1, 2, 3, 4]
+
+# Días festivos en los que NO se trabaja, con formato "AAAA-MM-DD".
+# Ejemplo: dias_festivos = ["2026-10-12", "2026-11-01"]
+dias_festivos = []
+
+# Maquinaria de GraphyCems (modelos reales del sector, valores ORIENTATIVOS
+# inventados para la demo). Cada máquina tiene su propia cola de pedidos.
+#   tipo             -> clase de máquina (ver catalogo_maquinas.py)
+#   capacidad_diaria -> ejemplares que produce por día laborable
+#   dias_preparacion -> días laborables de puesta a punto antes de producir
+#
+# Estos valores solo se usan la PRIMERA vez: después las máquinas se guardan
+# en la base de datos y se editan desde la pestaña «Máquinas» de la aplicación.
+[[maquinas]]
+nombre = "Heidelberg Speedmaster XL 106"
+tipo = "Offset de pliegos (formato grande)"
+capacidad_diaria = 15000
+dias_preparacion = 1
+
+[[maquinas]]
+nombre = "Heidelberg Speedmaster SM 52"
+tipo = "Offset de pliegos (formato medio)"
+capacidad_diaria = 8000
+dias_preparacion = 1
+
+[[maquinas]]
+nombre = "HP Indigo 7900"
+tipo = "Digital (HP Indigo)"
+capacidad_diaria = 4000
+dias_preparacion = 0
+
+[[maquinas]]
+nombre = "Konica Minolta AccurioPress C14000"
+tipo = "Digital (tóner)"
+capacidad_diaria = 2500
+dias_preparacion = 0
+
+[[maquinas]]
+nombre = "Manroland Lithoman (rotativa)"
+tipo = "Offset rotativa"
+capacidad_diaria = 60000
+dias_preparacion = 2
+
+[avisos]
+# Cuántos días (naturales) antes de la fecha de inicio de producción un
+# pedido pasa a estar "en riesgo".
+dias_aviso_riesgo = 3
