@@ -1,0 +1,155 @@
+{
+  "_que_es": "Lo que el esquema de Álvaro NO cubre del corpus real de 14 órdenes, y que el evaluador ha tenido que añadir para poder leerlo. Va en un fichero aparte a propósito: su configuración se ejecuta tal como la entregó, y lo que le falta se declara en vez de parchearse dentro. Esta lista ES la petición que hay que pasarle.",
+  "_medido_sobre": "Las 14 órdenes de fabricación que Juan entregó (42306, 42686, 42722, 42725, 42765, 42790, 42798, 42805, 42813, 42935, 42936, 42938, 42940, 42942), leídas con pdfplumber el 27/09/2026. Vuelto a medir el 28/09/2026 contra el esquema de esa fecha: siguen faltando 2 de los 6 duros en 2 de las 14 órdenes (42686 «Offset superior», 42935 «Grapas»), el 4/3 de la 42725, 8 editoriales y 8 marcas de papel.",
+  "_por_que_importa": "Un valor que no está en una lista cerrada se queda en null al extraer, y un null NUNCA descarta. Así que un alias que falta no produce un error visible: produce un candidato que pasa el filtro duro sin haber sido comprobado. Es un falso positivo silencioso, que es peor que un descarte.",
+  "grupos_compatibles": {
+    "encuadernacion": {
+      "grapa": {
+        "anadir": [
+          "Grapas"
+        ],
+        "visto_en": [
+          "42935"
+        ],
+        "consecuencia_si_falta": "La 42935 se queda sin encuadernación y pasa el filtro duro contra cualquier candidata, aunque sea un libro cosido.",
+        "_estado": "PENDIENTE. Vuelto a comprobar con el esquema del 28/09: la 42935 sigue sin encuadernación."
+      }
+    },
+    "tipo_papel_interior": {
+      "estucado": {
+        "anadir": [
+          "Estucado"
+        ],
+        "visto_en": [
+          "42798",
+          "42813",
+          "42935"
+        ],
+        "consecuencia_si_falta": "La columna Familia de la tabla MATERIALES pone «Estucado» a secas en tres órdenes; los alias del esquema exigen «Estucado mate/brillo/semimate».",
+        "_estado": "PENDIENTE, y el alias que falta es otro del que se creía: medido el 28/09, la orden que pierde el papel es la 42686, y su documento dice «Offset superior» (no_estucado), no «Estucado»."
+      }
+    },
+    "tipo_material_cubierta": {
+      "cartulina": {
+        "anadir": [
+          "Artboard 1s",
+          "Artboard"
+        ],
+        "visto_en": [
+          "presupuesto GC26-1795499 del pedido 42805"
+        ],
+        "consecuencia_si_falta": "Los presupuestos en inglés escriben la cartulina como «Artboard». Sin el alias, una consulta hecha desde un presupuesto pierde el material de cubierta, que es filtro duro.",
+        "_estado": "RESUELTO el 28/09: «Artboard 1s» está en el esquema. «Artboard» a secas no, y no hace falta: en el corpus no aparece esa forma."
+      }
+    }
+  },
+  "valores_posibles": {
+    "colores_cubierta": {
+      "anadir": [
+        "4/3"
+      ],
+      "visto_en": [
+        "42725"
+      ]
+    },
+    "cliente": {
+      "anadir": [
+        "EDITORIAL CUMBRE",
+        "LIBROS GALERA",
+        "Ediciones Faro",
+        "Éditions Rue",
+        "Editions Led"
+      ],
+      "visto_en": [
+        "42790",
+        "42935",
+        "42936",
+        "42805",
+        "42813",
+        "42798",
+        "42765",
+        "42686"
+      ],
+      "consecuencia_si_falta": "La lista cerrada tiene 3 editoriales y en el corpus hay 8. Nueve de las catorce órdenes perderían el cliente, que el propio esquema declara como señal blanda importante porque «una editorial arrastra convenciones de formato, papel y acabado»."
+    },
+    "marca_papel_interior": {
+      "anadir": [
+        "Inaset Plus",
+        "Creator Silk",
+        "Magno Natural",
+        "Magno Matt",
+        "Chorus Natural"
+      ],
+      "visto_en": [
+        "42686",
+        "42798",
+        "42805",
+        "42813",
+        "42935",
+        "42936",
+        "42940",
+        "42942"
+      ],
+      "consecuencia_si_falta": "La lista cerrada conoce 2 marcas y en el corpus hay 5. Ocho de las catorce órdenes pierden la marca del papel. Es señal blanda, así que no descarta: sólo deja de sumar.",
+      "_estado": "PENDIENTE, medido el 28/09."
+    }
+  },
+  "equivalencias_de_vocabulario": {
+    "_que_es": "Los presupuestos vienen en inglés y describen lo mismo con otras palabras. No son alias del esquema de Álvaro —él indexa órdenes de fabricación, no presupuestos— pero hacen falta para poder CONSULTAR desde un presupuesto, que es el caso de uso que él mismo describe: «llega un encargo por correo y lo arrastras a la pantalla».",
+    "encuadernacion": {
+      "Sewn paperback": "rustica_cosida",
+      "Perfect bound": "rustica_fresada",
+      "Saddle stitched": "grapa",
+      "Cased": "tapa_dura"
+    },
+    "tipo_papel_interior": {
+      "Offset": "no_estucado",
+      "Coated": "estucado",
+      "Matt coated": "estucado"
+    },
+    "tipo_material_cubierta": {
+      "Artboard": "cartulina",
+      "Artboard 1s": "cartulina"
+    },
+    "acabado_cubierta": {
+      "Gloss Lam.": "plastificado_brillo",
+      "Matt Lam.": "plastificado_mate"
+    },
+    "campos": {
+      "TPS": "formato (trimmed page size, el libro ya cortado)",
+      "Extent": "paginas",
+      "cps.": "tirada"
+    }
+  },
+  "calibrado": {
+    "formato_ancho_mm / formato_alto_mm": {
+      "hoy": "duro, banda absoluta de ±5 mm",
+      "medido": "Sobre los 182 pares posibles del corpus, el formato provoca 94 descartes: el 52 % del total. Nueve de las catorce consultas se quedan sin ningún precedente compatible.",
+      "propuesta": "Pasarlo a blando, o subir la tolerancia. Decisión de Álvaro: el evaluador lo mide y lo declara, no lo cambia.",
+      "no_es_el_problema_que_el_cree": "Su sospecha es que la OF anota el pliego y el pedido el libro terminado. Los presupuestos de 42722 y 42725 dicen los dos «TPS 156x234mm», y la OF de 42722 dice exactamente 156x234: coincide al milímetro. Si la OF registrara el pliego, esa también diferiría. Lo que no cuadra es la OF de 42725 (180x246), un caso suelto. Hay que preguntar por esa orden, no por el criterio."
+    }
+  },
+  "banco_de_prueba_que_falta": {
+    "_que_es": "Cinco de las catorce órdenes declaran en su cabecera de qué orden son reimpresión. Ninguna de las cinco citadas está en el corpus, así que hoy el sistema no puede encontrar el precedente que la propia empresa ya usó. Si Juan consigue esas cinco, el corpus pasa a tener verdad de campo objetiva: el precedente correcto lo dice el documento, no la opinión de nadie.",
+    "pares": {
+      "42722": "31597",
+      "42790": "42375",
+      "42798": "38524",
+      "42805": "39505",
+      "42935": "39771"
+    }
+  },
+  "_resuelto_por_alvaro": {
+    "2026-09-28_alias_ingleses": {
+      "que": "Álvaro añadió a su esquema los alias en inglés de encuadernacion (Sewn paperback, Paperback sewn, PB sewn, Unsewn paperback, PUR Paperback), tipo_papel_interior (Uncoated, Matt coated) y tipo_material_cubierta (Artboard 1s, 1-sided board, C1S Cover Board).",
+      "medido_al_cambiar": "Sobre el presupuesto GC26-1795499: las MISMAS 3 candidatas con las MISMAS puntuaciones (0,73 / 0,49 / 0,33) y los mismos 11 descartes, pero los requisitos duros comprobados pasan de 4 a 6 de 6. El hueco era de comprobación, no de resultado: el sistema acertaba sin haber mirado dos de los seis filtros.",
+      "por_tanto": "La sección «equivalencias_de_vocabulario» de este fichero queda cubierta para encuadernación y material de cubierta. Se deja escrita como registro de lo que se pidió y por qué."
+    },
+    "2026-09-28_par_sin_orden": {
+      "que": "Los pedidos en inglés escriben alto × ancho y las órdenes de GraphyCems ancho × alto. Álvaro lo resolvió primero guardando siempre la medida menor como ancho; se le hizo ver que eso reescribe el dato leído y convierte un apaisado real en vertical para siempre. La versión que se ejecuta declara «par_sin_orden» y ordena la COMPARACIÓN, dejando la ficha como la dice el documento.",
+      "medido_sobre_este_corpus": "Ni un solo cambio. Las 14 órdenes son verticales (ancho <= alto en las 14) y el presupuesto dice 210x297, también en ese orden. El arreglo sirve para los 10 pedidos de cliente de Álvaro, donde él midió 5 de 10 -> 9 de 10; aquí no había nada girado.",
+      "importante": "Esto NO explica los 94 descartes por formato que sigue midiendo la sección «calibrado». Se comprobó orden por orden: son diferencias reales de tamaño (148x210, 156x234, 170x240, y tres a 219x276 que caen por 9 mm con la banda en ±5). Girarlos no salva ninguno.",
+      "coste_asumido": "Con el orden dando igual, la orientación deja de ser observable: un apaisado real y un vertical de las mismas medidas pasan por compatibles. Sin una fuente que declare la orientación no se puede distinguir, y se prefiere el falso positivo visible al descarte silencioso."
+    }
+  }
+}

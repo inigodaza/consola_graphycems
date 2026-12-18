@@ -1,0 +1,7 @@
+{
+  "_para_que": "La huella del contenido de ui.py junto a la versión que declara. Si el fichero cambia y VERSION_UI no sube, la prueba 42 falla y lo dice. Existe porque la guardia de versiones sólo sirve si el número se mueve, y llevaba seis cambios sin moverse: el despliegue se quedaba con un ui.py viejo, pasaba la comprobación de arranque —las funciones existían— y pintaba una pantalla de hace tres días.",
+  "ui.py": {
+    "version": 27,
+    "huella": "005ee08aa24205acfc18aa72697d6112c8afe970bd546084ab682310a2cab9c9"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "_para_que": "Histórico de partida del módulo de errores precedentes. Cada incidencia que detecte la consola se añade sola en demo/datos/historico_errores.json. Si Álvaro manda su fichero de 35 incidencias en este mismo formato, sustituye a éste y no cambia nada más.",
+  "errores": [
+    {
+      "id_incidencia": "O.F. 42805·gramaje_cubierta",
+      "id_encargo": "42805",
+      "n_pedido": null,
+      "campo": "gramaje_cubierta",
+      "valor_pedido": 240,
+      "valor_of": 250,
+      "unidad": "g",
+      "titulo": "Creencias del mundo 2.ª ed. Cuaderno",
+      "cliente": "LIBROS GALERA",
+      "documentos": {
+        "pedido": null,
+        "of": "of42805.pdf"
+      },
+      "pedido_consola": "O.F. 42805",
+      "campo_consola": "gramaje_cubierta",
+      "origen": "juan",
+      "nota": "Documentos reales del pedido 42805 que compartió Juan (agosto de 2026)."
+    },
+    {
+      "id_incidencia": "O.F. 42805·cantidad",
+      "id_encargo": "42805",
+      "n_pedido": null,
+      "campo": "cantidad",
+      "valor_pedido": 3000,
+      "valor_of": 30000,
+      "unidad": "ejemplares",
+      "titulo": "Creencias del mundo 2.ª ed. Cuaderno",
+      "cliente": "LIBROS GALERA",
+      "documentos": {
+        "pedido": null,
+        "of": "of42805.pdf"
+      },
+      "pedido_consola": "O.F. 42805",
+      "campo_consola": "cantidad",
+      "origen": "juan",
+      "nota": "Documentos reales del pedido 42805 que compartió Juan (agosto de 2026)."
+    },
+    {
+      "id_incidencia": "O.F. 42798·gramaje_cubierta",
+      "id_encargo": "42798",
+      "n_pedido": null,
+      "campo": "gramaje_cubierta",
+      "valor_pedido": 240,
+      "valor_of": 250,
+      "unidad": "g",
+      "titulo": "Manual de fotografía",
+      "cliente": "Ediciones Faro",
+      "documentos": {
+        "pedido": null,
+        "of": "of42798.pdf"
+      },
+      "pedido_consola": "O.F. 42798",
+      "campo_consola": "gramaje_cubierta",
+      "origen": "alvaro",
+      "nota": "Precedente real que enseña el vídeo de Álvaro (23/11/2026): extraído a mano del encargo, sin confirmar por GraphyCems. Pendiente de su fichero completo."
+    },
+    {
+      "id_incidencia": "O.F. 42798·paginas",
+      "id_encargo": "42798",
+      "n_pedido": null,
+      "campo": "paginas",
+      "valor_pedido": 216,
+      "valor_of": 261,
+      "unidad": "páginas",
+      "titulo": "Manual de fotografía",
+      "cliente": "Ediciones Faro",
+      "documentos": {
+        "pedido": null,
+        "of": "of42798.pdf"
+      },
+      "pedido_consola": "O.F. 42798",
+      "campo_consola": "paginas",
+      "origen": "alvaro",
+      "nota": "Precedente real que enseña el vídeo de Álvaro (23/11/2026): extraído a mano del encargo, sin confirmar por GraphyCems. Pendiente de su fichero completo."
+    },
+    {
+      "id_incidencia": "O.F. 42813·gramaje_cubierta",
+      "id_encargo": "42813",
+      "n_pedido": null,
+      "campo": "gramaje_cubierta",
+      "valor_pedido": 240,
+      "valor_of": 250,
+      "unidad": "g",
+      "titulo": "Sociedad hoy",
+      "cliente": "LIBROS GALERA",
+      "documentos": {
+        "pedido": null,
+        "of": "of42813.pdf"
+      },
+      "pedido_consola": "O.F. 42813",
+      "campo_consola": "gramaje_cubierta",
+      "origen": "alvaro",
+      "nota": "Precedente real que enseña el vídeo de Álvaro (23/11/2026): extraído a mano del encargo, sin confirmar por GraphyCems. Pendiente de su fichero completo."
+    },
+    {
+      "id_incidencia": "O.F. 42722·gramaje_cubierta",
+      "id_encargo": "42722",
+      "n_pedido": null,
+      "campo": "gramaje_cubierta",
+      "valor_pedido": 240,
+      "valor_of": 250,
+      "unidad": "g",
+      "titulo": "La crónica del valle",
+      "cliente": null,
+      "documentos": {
+        "pedido": null,
+        "of": "of42722.pdf"
+      },
+      "pedido_consola": "O.F. 42722",
+      "campo_consola": "gramaje_cubierta",
+      "origen": "alvaro",
+      "nota": "Precedente real que enseña el vídeo de Álvaro (23/11/2026): extraído a mano del encargo, sin confirmar por GraphyCems. Pendiente de su fichero completo."
+    },
+    {
+      "id_incidencia": "O.F. 42725·gramaje_cubierta",
+      "id_encargo": "42725",
+      "n_pedido": null,
+      "campo": "gramaje_cubierta",
+      "valor_pedido": 240,
+      "valor_of": 250,
+      "unidad": "g",
+      "titulo": "Dos poetas",
+      "cliente": null,
+      "documentos": {
+        "pedido": null,
+        "of": "of42725.pdf"
+      },
+      "pedido_consola": "O.F. 42725",
+      "campo_consola": "gramaje_cubierta",
+      "origen": "alvaro",
+      "nota": "Precedente real que enseña el vídeo de Álvaro (23/11/2026): extraído a mano del encargo, sin confirmar por GraphyCems. Pendiente de su fichero completo."
+    }
+  ]
+}

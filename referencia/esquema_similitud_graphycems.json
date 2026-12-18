@@ -1,0 +1,345 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "vertical": "graphycems",
+    "fecha_creacion": "2026-09-24",
+    "_recibido": "Entregado por Álvaro Subías. Primera versión el 27/09/2026 junto con el prompt de construcción y el documento explicativo; ésta, el 28/09/2026, con tres cambios suyos: 'par_sin_orden' en el formato, los alias en inglés de encuadernación, papel de interior y material de cubierta, y 'sinonimos_unidad' en los numéricos. Se guarda ÍNTEGRO y sin retocar: es su configuración, y el evaluador la ejecuta en vez de reescribirla. Cualquier cambio de tolerancia o de lista cerrada se propone a Álvaro, no se hace aquí en silencio.",
+    "fragmentos_prompt": "../../src/esquemas/fragmentos_graphycems_v1.json",
+    "nota_fragmentos": "Ruta relativa a esta carpeta: los fragmentos siguen versionados en src/esquemas/ y no se duplican aquí. Solo existen las claves 'extractor' y 'onboarding'; la Capa 3 NO tiene fragmentos para este vertical todavía.",
+    "fuentes": {
+      "onboarding": "Esquema propuesto E-20260924-200057-0463 (lote L-20260924-175011-B4C9, análisis A-20260924-180248-C05B, sin consolidación), sobre 3 órdenes de fabricación.",
+      "manual": "Lectura manual de las mismas 3 órdenes, sobre todo de las tablas MATERIALES e IMPRESIÓN (propuesta_esquema_graphycems_manual.md, fuera del repo)."
+    },
+    "interpretacion_origen": "Cada parámetro lleva '_origen'. onboarding: el concepto lo descubrió el sistema por su cuenta (campo_onboarding = nombre literal que usó). manual: lo añadió una persona leyendo los documentos; el onboarding NO lo descubrió. onboarding+manual: lo descubrió el sistema, pero la definición (tipo, valores, extracción) se corrigió a mano; el detalle está en '_origen.nota'.",
+    "aviso_bandas": "PROVISIONAL. Todas las bandas numéricas, la división en filtro duro/blando y las listas de valores_posibles son criterio de quien lo escribió, a partir de SOLO 3 documentos. No están medidas ni validadas contra ningún conjunto de prueba. Revisar cuando haya más órdenes indexadas.",
+    "aviso_valores_posibles": "Los valores marcados en '_origen.valores_no_vistos' se añadieron por conocimiento del sector, no porque aparezcan en los 3 documentos. Las listas cerradas descartan en la extracción cualquier valor que no esté en ellas: marca_papel_interior y cliente solo conocen lo visto y habrá que ampliarlas al indexar más órdenes.",
+    "aviso_datos_personales": "Este esquema no contiene datos de personas (contactos, emails, teléfonos, direcciones, nombres de empleados). Descartados expresamente del onboarding: Contacto, E-Mail, Tfno., -5 ex, -7 ex, Comercial, Copias avanzadas, Obs. Pto. entrega, Retractilado y Etiqueta retrac. (estos dos, por maquetación, contenían en realidad líneas de la dirección de entrega).",
+    "trabajo_futuro": "certificacion_forestal (FSC/PEFC): descartada en v1. Solo 1 de 3 documentos la tiene y necesita un filtro asimétrico (si el pedido la exige, el precedente debe tenerla; no al revés) que la Capa 1 no soporta hoy.",
+    "interpretacion_bandas": "porcentual: se acepta un valor si está dentro de ±X% del valor consultado. absoluta: se acepta si está dentro de ±X unidades (en la unidad indicada). mixta: se calculan ambos márgenes (porcentual y absoluto) y se acepta si el valor cae dentro del MÁS ANCHO de los dos (el que menos descarta).",
+    "interpretacion_sinonimos_unidad": "sinonimos_unidad (numéricos): otras formas de escribir la MISMA unidad (factor 1), que la validación acepta como la canónica sin distinguir mayúsculas ni espacios. No son conversiones. Añadidos el 2026-09-26 a partir de las unidades que aparecían en 10 pedidos de cliente.",
+    "interpretacion_par_sin_orden": "par_sin_orden: {\"con\": <otro>} declara que los dos parámetros numéricos forman un par cuyo orden no importa (misma unidad y misma banda). El dato se guarda tal cual lo dice el documento; al comparar (Capa 1 y cercanía de la Capa 2), si pedido y candidata tienen los dos valores, se compara menor con menor y mayor con mayor. Corregido el 2026-09-28: antes la validación reordenaba el dato.",
+    "nota_alias_ingles": "Alias en inglés añadidos el 2026-09-28 en encuadernacion, tipo_papel_interior y tipo_material_cubierta, vistos literalmente en 10 pedidos de cliente y sus presupuestos. Se añadió 'Unsewn paperback' (rústica fresada) junto a 'Sewn paperback' (rústica cosida) para que no se confundan. No se añadieron 'Two wire saddle stitched' (en esos pedidos es un folleto secundario) ni 'Notched Binding' (ambiguo).",
+    "interpretacion_grupos": "un valor pertenece como máximo a un grupo; dos valores son compatibles si comparten grupo; un valor sin grupo solo es compatible consigo mismo (coincidencia exacta)."
+  },
+  "parametros": [
+    {
+      "nombre": "colores_interior",
+      "etiqueta": "Colores del interior",
+      "tipo": "categorico",
+      "unidad": null,
+      "valores_posibles": ["4/4", "1/1", "2/2", "4/1", "4/0", "1/0"],
+      "filtrado": "exacto",
+      "dura": true,
+      "pista_extraccion": "Columna 'Color' de la tabla IMPRESION, en la fila cuyo Destino es 'Interiores' (la primera, si hay 'Interiores' e 'Interiores 2'). Formato anverso/reverso, p. ej. '4/4' o '1/1'. No confundir con las filas 'Láminas' o 'Cubiertas'.",
+      "_origen": {
+        "fuente": "manual",
+        "campo_onboarding": null,
+        "valores_vistos": ["4/4", "1/1"],
+        "valores_no_vistos": ["2/2", "4/1", "4/0", "1/0"],
+        "nota": "Tabla IMPRESION. El onboarding no leyó ninguna tabla."
+      }
+    },
+    {
+      "nombre": "formato_ancho_mm",
+      "etiqueta": "Formato final: ancho",
+      "tipo": "numerico",
+      "unidad": "mm",
+      "banda": {
+        "tipo": "absoluta",
+        "porcentual": null,
+        "absoluta": 5,
+        "unidad": "mm"
+      },
+      "dura": true,
+      "par_sin_orden": {"con": "formato_alto_mm"},
+      "pista_extraccion": "Campo 'Formato' de la cabecera: la etiqueta 'Formato:' está en una línea y el valor 'A x B' en la línea de debajo, en la misma columna (junto a ISBN y Comercial). Devuelve A, el PRIMER número. No confundir con el 'Formato' de la tabla MATERIALES, que es el tamaño del pliego de papel.",
+      "_origen": {
+        "fuente": "onboarding+manual",
+        "campo_onboarding": "Formato",
+        "valores_vistos": [170, 156, 190],
+        "nota": "El onboarding lo descubrió como un único campo de texto ('170 x 240'); se separa a mano en ancho y alto para poder aplicar una banda numérica. 'par_sin_orden' (2026-09-26, corregido el 2026-09-28): los pedidos en inglés escriben alto × ancho y las OF ancho × alto. El dato se guarda tal cual lo dice el documento (aquí, el primer número). Es la comparación (Capa 1 y cercanía de la Capa 2) la que ordena el par: si pedido y candidata tienen los dos valores, compara menor con menor y mayor con mayor."
+      }
+    },
+    {
+      "nombre": "formato_alto_mm",
+      "etiqueta": "Formato final: alto",
+      "tipo": "numerico",
+      "unidad": "mm",
+      "banda": {
+        "tipo": "absoluta",
+        "porcentual": null,
+        "absoluta": 5,
+        "unidad": "mm"
+      },
+      "dura": true,
+      "pista_extraccion": "Mismo campo 'Formato' de la cabecera que formato_ancho_mm ('A x B'). Devuelve B, el SEGUNDO número. No confundir con el 'Formato' de la tabla MATERIALES.",
+      "_origen": {
+        "fuente": "onboarding+manual",
+        "campo_onboarding": "Formato",
+        "valores_vistos": [240, 234, 240],
+        "nota": "Ver formato_ancho_mm."
+      }
+    },
+    {
+      "nombre": "encuadernacion",
+      "etiqueta": "Encuadernación",
+      "tipo": "categorico",
+      "unidad": null,
+      "valores_posibles": ["rustica_cosida", "rustica_fresada", "tapa_dura", "grapa"],
+      "grupos_compatibles": {
+        "rustica_cosida": ["Rustica Cosido", "Rústica cosida", "Sewn paperback", "Paperback sewn", "PB sewn"],
+        "rustica_fresada": ["Rustica Fresado", "Rústica fresada", "Rustica PUR", "Unsewn paperback", "PUR Paperback"],
+        "tapa_dura": ["Cartone", "Cartoné", "Tapa dura"],
+        "grapa": ["Grapa", "Grapado"]
+      },
+      "filtrado": "exacto",
+      "dura": true,
+      "pista_extraccion": "Texto a la derecha de la etiqueta 'ENCUADERNACION', p. ej. 'ENCUADERNACION Rustica Cosido' -> rustica_cosida.",
+      "_origen": {
+        "fuente": "onboarding",
+        "campo_onboarding": "ENCUADERNACION",
+        "valores_vistos": ["rustica_cosida"],
+        "valores_no_vistos": ["rustica_fresada", "tapa_dura", "grapa"],
+        "nota": "Los 3 documentos tienen el mismo valor: con este lote no se puede comprobar si discrimina. Los alias distintos de 'Rustica Cosido' son supuestos, no vistos."
+      }
+    },
+    {
+      "nombre": "tipo_papel_interior",
+      "etiqueta": "Tipo de papel del interior",
+      "tipo": "categorico",
+      "unidad": null,
+      "valores_posibles": ["no_estucado", "estucado"],
+      "grupos_compatibles": {
+        "no_estucado": ["Offset", "Offset ahuesado volúmen", "Offset ahuesado", "Offset volumen", "Uncoated"],
+        "estucado": ["Estucado mate", "Estucado brillo", "Estucado semimate", "Matt coated"]
+      },
+      "filtrado": "grupo_compatible",
+      "dura": true,
+      "pista_extraccion": "Columna 'Familia' de la tabla MATERIALES, en la fila cuyo Destino es 'Interiores'. Offset (blanco, ahuesado, volumen) -> no_estucado; Estucado (mate, brillo, semimate) -> estucado. Ignora las filas 'Láminas' y 'Cubiertas'.",
+      "_origen": {
+        "fuente": "manual",
+        "campo_onboarding": null,
+        "valores_vistos": ["no_estucado"],
+        "valores_no_vistos": ["estucado"],
+        "nota": "Tabla MATERIALES. Los 3 interiores son offset (no estucado): con este lote no discrimina. 'Estucado mate' sí aparece, pero en las láminas de 42722, no en un interior."
+      }
+    },
+    {
+      "nombre": "tipo_material_cubierta",
+      "etiqueta": "Tipo de material de la cubierta",
+      "tipo": "categorico",
+      "unidad": null,
+      "valores_posibles": ["cartulina", "material_especial"],
+      "grupos_compatibles": {
+        "cartulina": ["Cartulina 1 cara", "Cartulina 2 caras", "Cartulina", "Artboard 1s", "1-sided board", "C1S Cover Board"],
+        "material_especial": ["Especialidad"]
+      },
+      "filtrado": "exacto",
+      "dura": true,
+      "pista_extraccion": "Columna 'Familia' de la tabla MATERIALES, en la fila cuyo Destino es 'Cubiertas'. 'Cartulina ...' -> cartulina; 'Especialidad' (papeles texturizados o de fantasía, p. ej. Wibalin) -> material_especial.",
+      "_origen": {
+        "fuente": "manual",
+        "campo_onboarding": null,
+        "valores_vistos": ["cartulina", "material_especial"],
+        "nota": "Tabla MATERIALES."
+      }
+    },
+    {
+      "nombre": "paginas",
+      "etiqueta": "Número de páginas",
+      "tipo": "numerico",
+      "unidad": "paginas",
+      "sinonimos_unidad": ["pp", "p.", "pages"],
+      "banda": {
+        "tipo": "porcentual",
+        "porcentual": 25,
+        "absoluta": null,
+        "unidad": null
+      },
+      "dura": false,
+      "pista_extraccion": "Campo 'Pags.' de la cabecera: la etiqueta está en una línea y el número en la de debajo, a la derecha de la Cantidad. Devuelve la unidad como null.",
+      "_origen": {
+        "fuente": "onboarding",
+        "campo_onboarding": "Pags.",
+        "valores_vistos": [240, 368, 264],
+        "nota": null
+      }
+    },
+    {
+      "nombre": "tirada",
+      "etiqueta": "Tirada (ejemplares)",
+      "tipo": "numerico",
+      "unidad": "ejemplares",
+      "sinonimos_unidad": ["copies", "ex.", "each"],
+      "banda": {
+        "tipo": "porcentual",
+        "porcentual": 50,
+        "absoluta": null,
+        "unidad": null
+      },
+      "dura": false,
+      "pista_extraccion": "Campo 'Cantidad' de la CABECERA de la página 1 (entre el Título y las Pags.). NO uses las 'Cantidad:' de la sección de entregas de la página 2 (son cantidades por punto de entrega) ni las columnas de cantidad de las tablas MATERIALES o IMPRESION. El punto es separador de miles: '5.000' = 5000. Devuelve la unidad como null.",
+      "_origen": {
+        "fuente": "onboarding+manual",
+        "campo_onboarding": "Cantidad",
+        "valores_vistos": [5000, 500, 600],
+        "nota": "El 'Cantidad' del onboarding mezclaba la tirada con las cantidades por punto de entrega (5 valores en vez de 3); se restringe a mano a la cabecera. La comparación ideal sería logarítmica; la banda porcentual amplia es una aproximación."
+      }
+    },
+    {
+      "nombre": "gramaje_interior",
+      "etiqueta": "Gramaje del papel del interior",
+      "tipo": "numerico",
+      "unidad": "g/m2",
+      "sinonimos_unidad": ["gsm", "g"],
+      "banda": {
+        "tipo": "absoluta",
+        "porcentual": null,
+        "absoluta": 15,
+        "unidad": "g/m2"
+      },
+      "dura": false,
+      "pista_extraccion": "Columna 'Gramaje' de la tabla MATERIALES, en la fila cuyo Destino es 'Interiores'. Suele venir sin unidad: devuelve la unidad como null.",
+      "_origen": {
+        "fuente": "manual",
+        "campo_onboarding": null,
+        "valores_vistos": [120, 80, 80],
+        "nota": "Tabla MATERIALES."
+      }
+    },
+    {
+      "nombre": "gramaje_cubierta",
+      "etiqueta": "Gramaje de la cubierta",
+      "tipo": "numerico",
+      "unidad": "g/m2",
+      "sinonimos_unidad": ["gsm", "g"],
+      "banda": {
+        "tipo": "absoluta",
+        "porcentual": null,
+        "absoluta": 30,
+        "unidad": "g/m2"
+      },
+      "dura": false,
+      "pista_extraccion": "Columna 'Gramaje' de la tabla MATERIALES, en la fila cuyo Destino es 'Cubiertas'. Suele venir sin unidad: devuelve la unidad como null.",
+      "_origen": {
+        "fuente": "manual",
+        "campo_onboarding": null,
+        "valores_vistos": [265, 250, 250],
+        "nota": "Tabla MATERIALES."
+      }
+    },
+    {
+      "nombre": "marca_papel_interior",
+      "etiqueta": "Calidad / marca del papel del interior",
+      "tipo": "categorico",
+      "unidad": null,
+      "valores_posibles": ["coral_white", "munken_print_cream_2_0"],
+      "grupos_compatibles": {
+        "coral_white": ["Coral White"],
+        "munken_print_cream_2_0": ["Munken Print Cream 2.0", "Munken Print Cream"]
+      },
+      "filtrado": "exacto",
+      "dura": false,
+      "pista_extraccion": "Columna 'Calidad' de la tabla MATERIALES, en la fila cuyo Destino es 'Interiores'. Puede partirse en dos líneas (p. ej. 'Munken Print' / 'Cream 2.0').",
+      "_origen": {
+        "fuente": "manual",
+        "campo_onboarding": null,
+        "valores_vistos": ["coral_white", "munken_print_cream_2_0"],
+        "nota": "Tabla MATERIALES. Lista cerrada con SOLO lo visto: cualquier otra marca se descarta en la extracción hasta que se amplíe."
+      }
+    },
+    {
+      "nombre": "lleva_laminas",
+      "etiqueta": "Lleva láminas o encartes",
+      "tipo": "categorico",
+      "unidad": null,
+      "valores_posibles": ["si", "no"],
+      "filtrado": "exacto",
+      "dura": false,
+      "pista_extraccion": "'si' si las tablas MATERIALES o IMPRESION tienen una fila con Destino 'Láminas' (o encartes), además de Interiores y Cubiertas; 'no' si solo hay filas de Interiores y Cubiertas.",
+      "_origen": {
+        "fuente": "manual",
+        "campo_onboarding": null,
+        "valores_vistos": ["si", "no"],
+        "nota": "Tablas MATERIALES e IMPRESION (solo 42722 las lleva)."
+      }
+    },
+    {
+      "nombre": "colores_cubierta",
+      "etiqueta": "Colores de la cubierta",
+      "tipo": "categorico",
+      "unidad": null,
+      "valores_posibles": ["4/0", "4/4", "4/1", "1/0", "5/0"],
+      "filtrado": "exacto",
+      "dura": false,
+      "pista_extraccion": "Columna 'Color' de la tabla IMPRESION, en la fila cuyo Destino es 'Cubiertas'.",
+      "_origen": {
+        "fuente": "manual",
+        "campo_onboarding": null,
+        "valores_vistos": ["4/0", "4/4"],
+        "valores_no_vistos": ["4/1", "1/0", "5/0"],
+        "nota": "Tabla IMPRESION."
+      }
+    },
+    {
+      "nombre": "acabado_cubierta",
+      "etiqueta": "Acabado de la cubierta",
+      "tipo": "categorico",
+      "unidad": null,
+      "valores_posibles": [
+        "plastificado_mate",
+        "plastificado_brillo",
+        "plastificado_mate_uvi_brillo",
+        "barniz_mate_con_reserva",
+        "barniz_brillo",
+        "sin_acabado"
+      ],
+      "filtrado": "exacto",
+      "dura": false,
+      "pista_extraccion": "Columna 'Acabados' del bloque ENCUADERNACION (bajo 'Extras / Acabados / Observaciones'). Puede haber varias líneas que se combinan: 'Plas.Mate' + 'UVI Brillo' -> plastificado_mate_uvi_brillo; 'Barniz Mate c/reserva' -> barniz_mate_con_reserva. Si pone 'TBC' (por confirmar) o no hay acabado indicado, devuelve null.",
+      "_origen": {
+        "fuente": "onboarding+manual",
+        "campo_onboarding": "Acabado de cubierta, Barniz Mate",
+        "valores_vistos": ["plastificado_mate_uvi_brillo", "barniz_mate_con_reserva"],
+        "valores_no_vistos": ["plastificado_mate", "plastificado_brillo", "barniz_brillo", "sin_acabado"],
+        "nota": "El onboarding solo lo vio en parte: en 42306 como 'Acabado de cubierta' = 'TBC'; en 42938 con el acabado como NOMBRE de campo ('Barniz Mate'); en 42722 no lo captó. Valores y definición, a mano."
+      }
+    },
+    {
+      "nombre": "nivel_calidad",
+      "etiqueta": "Nivel de calidad",
+      "tipo": "categorico",
+      "unidad": null,
+      "valores_posibles": ["superior", "estandar"],
+      "grupos_compatibles": {
+        "superior": ["Superior"],
+        "estandar": ["Estandar", "Estándar"]
+      },
+      "filtrado": "exacto",
+      "dura": false,
+      "pista_extraccion": "Campo 'Nivel de calidad:' de la cabecera. Puede venir vacío: en ese caso devuelve null.",
+      "_origen": {
+        "fuente": "onboarding",
+        "campo_onboarding": "Nivel de calidad",
+        "valores_vistos": ["superior", "estandar"],
+        "nota": "Vacío en 42722."
+      }
+    },
+    {
+      "nombre": "cliente",
+      "etiqueta": "Cliente (editorial)",
+      "tipo": "categorico",
+      "unidad": null,
+      "valores_posibles": ["EDITORIAL ALBA", "Universidad del Norte", "EDITORIAL NORTE"],
+      "filtrado": "exacto",
+      "dura": false,
+      "pista_extraccion": "Campo 'Cliente' de la cabecera: la etiqueta está en una línea y el valor debajo, entre el N OF y el Contacto. Devuelve SOLO la razón social de la editorial, NUNCA el nombre de la persona de contacto (que va en la columna siguiente).",
+      "_origen": {
+        "fuente": "onboarding",
+        "campo_onboarding": "Cliente",
+        "valores_vistos": ["EDITORIAL ALBA", "Universidad del Norte", "EDITORIAL NORTE"],
+        "nota": "Incluido como filtro blando por decisión humana (2026-09-24): una editorial arrastra convenciones de formato, papel y acabado, y es lo primero que recuerda un comercial. Solo razones sociales de empresa, ninguna persona. Lista cerrada con SOLO lo visto: hay que ampliarla al indexar más clientes."
+      }
+    }
+  ]
+}

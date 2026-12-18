@@ -1,0 +1,8 @@
+streamlit
+pandas
+google-genai
+# Planificación de pedidos (IAlert Producción, Martín) · necesita Python ≥ 3.11
+groq
+pdfplumber
+python-dotenv
+openpyxl

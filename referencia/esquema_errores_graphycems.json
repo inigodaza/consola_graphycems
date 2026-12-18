@@ -1,0 +1,29 @@
+{
+  "_para_que": "Esquema del módulo de errores precedentes de Álvaro Subias para GraphyCems (mensaje del 23/11/2026). Cada empresa tendría el suyo: si cambian los límites o los campos, se cambia este fichero y el código sigue igual. Los límites son provisionales: se propusieron con pocos casos y está pendiente que los valide la empresa.",
+  "empresa": "GraphyCems",
+  "obligatorios": [
+    {"parametro": "campo_afectado", "regla": "exacto"},
+    {"parametro": "tipo_error", "regla": "exacto"}
+  ],
+  "dan_nota": [
+    {"parametro": "valor_pedido", "regla": "cercania_porcentaje", "limite": 25},
+    {"parametro": "valor_of", "regla": "cercania_porcentaje", "limite": 25},
+    {"parametro": "tamano_error", "regla": "cercania_puntos", "limite": 20}
+  ],
+  "fechas": {"limite_valores_dias": 30, "limite_tamano_dias": 10},
+  "campos": ["titulo", "n_orden_cliente", "n_impresion", "referencia_cruzada", "cantidad",
+             "paginas", "formato", "papel_interior", "papel_cubierta", "papel_laminas",
+             "gramaje_interior", "gramaje_cubierta", "sentido_fibra", "encuadernacion",
+             "color_impresion", "acabado", "fecha_entrega", "direccion_entrega", "embalaje",
+             "reparto_destinos", "copias_avanzadas", "certificacion"],
+  "_traduccion_desde_la_consola": "Cómo se llaman en la consola los campos que detecta la auditoría y a qué nombre fijo de la lista corresponden. El ISBN va a «referencia_cruzada» y el hendido a «acabado».",
+  "desde_la_consola": {
+    "cantidad": ["cantidad", "ejemplares"],
+    "paginas": ["paginas", "páginas"],
+    "formato": ["formato", "mm"],
+    "isbn": ["referencia_cruzada", ""],
+    "gramaje_interior": ["gramaje_interior", "g"],
+    "gramaje_cubierta": ["gramaje_cubierta", "g"],
+    "hendido": ["acabado", ""]
+  }
+}
